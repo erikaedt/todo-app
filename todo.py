@@ -32,6 +32,12 @@ def lister():
         print(f"{numero}. [{case}] {tache['texte']}")
         print(f"Total : {len(taches)} tâche(s)")
 
+def rechercher(mot):
+    taches = charger()
+    for numero, tache in enumerate(taches, start=1):
+        if mot in tache["texte"]:
+            print(f"{numero}. {tache['texte']}")
+
 def aide():
     print("Usage : python todo.py <commande> [arguments]")
     print("Commandes : ajouter <texte>, lister, aide")
@@ -45,10 +51,14 @@ def main():
         ajouter(" ".join(sys.argv[2:]))
     elif commande == "lister":
         lister()
+    elif commande == "rechercher":
+        rechercher(sys.argv[2])
     elif commande == "aide":
         aide()
     else:
         print(f"Commande inconnue : {commande}")
+
+
 
 
 if __name__ == "__main__":
