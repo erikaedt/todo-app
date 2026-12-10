@@ -35,7 +35,7 @@ def lister():
 def rechercher(mot):
     taches = charger()
     for numero, tache in enumerate(taches, start=1):
-        if mot in tache["texte"]:
+        if mot.lower() in tache["texte"].lower():
             print(f"{numero}. {tache['texte']}")
 
 def aide():
