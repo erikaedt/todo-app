@@ -37,10 +37,17 @@ def rechercher(mot):
     for numero, tache in enumerate(taches, start=1):
         if mot.lower() in tache["texte"].lower():
             print(f"{numero}. {tache['texte']}")
-
+            
+def modifier(numero, texte):
+    taches = charger()
+    taches[numero - 1]["texte"] = texte
+    sauvegarder(taches)
+    print(f"Tâche {numero} modifiée : {texte}")
+    
+    
 def aide():
     print("Usage : python todo.py <commande> [arguments]")
-    print("Commandes : ajouter <texte>, lister, aide")
+    print("Commandes : ajouter <texte>, lister, modifier <numéro> <texte>, aide")
 
 def main():
     if len(sys.argv) < 2:
@@ -53,6 +60,8 @@ def main():
         lister()
     elif commande == "rechercher":
         rechercher(sys.argv[2])
+    elif commande == "modifier":
+        modifier(int(sys.argv[2]), " ".join(sys.argv[3:]))
     elif commande == "aide":
         aide()
     else:
